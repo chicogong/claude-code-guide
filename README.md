@@ -35,12 +35,27 @@
    - Skills + Hooks 结合使用
    - 真实场景应用
 
+6. [**常见问题 FAQ**](docs/06-常见问题FAQ.md) - 疑难解答和常见问题
+   - 基础问题
+   - 配置问题
+   - Skills、Hooks 常见问题
+   - 性能优化
+   - 故障排除
+
+7. [**最佳实践**](docs/07-最佳实践.md) - 生产环境使用指南
+   - 项目初始化
+   - CLAUDE.md 编写规范
+   - Token 管理策略
+   - 团队协作最佳实践
+   - 性能优化技巧
+
 ### 示例文件
 
 - [**配置示例**](examples/settings/) - 各种 settings.json 配置示例
 - [**Skill 示例**](examples/skills/) - 可直接使用的 Skill 模板
 - [**Hook 示例**](examples/hooks/) - Hook 脚本示例
 - [**Hookify 规则**](examples/hookify/) - Hookify 规则示例
+- [**Commands 示例**](examples/commands/) - 自定义命令示例
 
 ### 项目模板
 
@@ -97,6 +112,8 @@ cp examples/hookify/hookify.example.local.md .claude/
 2. 编写自定义 Hook 脚本
 3. 组合使用 Skills + Hooks + Templates
 4. 查看 [完整示例](docs/05-完整示例.md) 了解企业级配置
+5. 学习 [最佳实践](docs/07-最佳实践.md) 优化工作流程
+6. 参考 [FAQ](docs/06-常见问题FAQ.md) 解决常见问题
 
 ## 🎯 常见使用场景
 
@@ -106,7 +123,12 @@ cp examples/hookify/hookify.example.local.md .claude/
 | 防止危险操作 | Hookify 规则 | [Hooks 详解](docs/04-Hooks详解.md#hookify-规则系统) |
 | 项目初始化 | Templates | [Templates 指南](docs/03-Templates指南.md) |
 | 设置权限控制 | settings.json | [配置文件](docs/01-配置文件.md#权限系统) |
-| 自动化工作流 | Hooks | [Hooks 详解](docs/04-Hooks详解.md) |
+| 自动化工作流 | Hooks + Commands | [Hooks 详解](docs/04-Hooks详解.md) |
+| 代码审查 | Custom Commands | [Commands 示例](examples/commands/) |
+| 安全检查 | Security Review | [Commands 示例](examples/commands/) |
+| 性能优化 | Token 管理 | [最佳实践](docs/07-最佳实践.md#token-管理) |
+| 团队协作 | 配置分层 | [最佳实践](docs/07-最佳实践.md#团队协作) |
+| 故障排除 | FAQ + 调试技巧 | [常见问题 FAQ](docs/06-常见问题FAQ.md) |
 
 ## 📝 贡献
 
