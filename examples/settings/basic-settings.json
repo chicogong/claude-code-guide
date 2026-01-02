@@ -1,0 +1,29 @@
+{
+  "model": "claude-sonnet-4-5",
+  "maxTokensOutput": 8096,
+  "permissions": {
+    "allow": [
+      "Bash(git status)",
+      "Bash(git diff)",
+      "Bash(git log *)",
+      "Bash(npm install)",
+      "Bash(npm run *)",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:npmjs.com)",
+      "Read(file_path:**/*)",
+      "Edit(file_path:src/**/*)",
+      "Write(file_path:src/**/*)"
+    ],
+    "deny": [
+      "Bash(rm -rf /*)",
+      "Bash(sudo *)"
+    ],
+    "ask": []
+  },
+  "plugins": [],
+  "enabledMcpjsonServers": [
+    "context7",
+    "memory"
+  ],
+  "alwaysThinkingEnabled": false
+}
