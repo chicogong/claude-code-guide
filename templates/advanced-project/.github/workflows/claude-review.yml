@@ -1,0 +1,86 @@
+name: Claude Code Review
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+jobs:
+  claude-review:
+    name: AI Code Review
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # 获取完整历史以便对比
+
+      - name: Run Claude Code Review
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          model: claude-sonnet-4-5
+          prompt: |
+            请审查这个 Pull Request 的变更：
+
+            ## 审查重点
+
+            1. **代码质量**
+               - 代码是否清晰易读
+               - 命名是否规范
+               - 是否遵循项目规范
+
+            2. **安全性**
+               - 检查 SQL 注入风险
+               - 检查 XSS 漏洞
+               - 检查硬编码密钥
+               - 检查权限控制
+
+            3. **性能**
+               - 是否有 N+1 查询
+               - 是否有性能瓶颈
+               - 缓存使用是否合理
+
+            4. **测试**
+               - 是否包含测试
+               - 测试覆盖是否充分
+
+            ## 输出格式
+
+            ### 总体评价
+            - 评分: X/10
+            - 主要问题数: X
+            - 建议改进数: X
+
+            ### 详细问题
+
+            #### 🔴 严重问题
+            - [文件:行号] 问题描述
+
+            #### 🟡 需要改进
+            - [文件:行号] 改进建议
+
+            #### 💡 优化建议
+            - [文件:行号] 优化方向
+
+            ### 优点
+            列出代码的亮点
+
+            ### 建议
+            提供具体的改进建议
+
+      - name: Comment on PR
+        if: always()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const output = process.env.CLAUDE_OUTPUT || '审查完成';
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: output
+            });

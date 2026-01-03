@@ -1,0 +1,54 @@
+{
+  "model": "claude-sonnet-4-5",
+  "maxTokensOutput": 8096,
+  "permissions": {
+    "allow": [
+      "Bash(git status)",
+      "Bash(git diff)",
+      "Bash(git log *)",
+      "Bash(npm run test)",
+      "Bash(npm run lint)",
+      "Bash(npm run build)",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:npmjs.com)",
+      "Read(file_path:**/*)",
+      "Edit(file_path:src/**/*)",
+      "Edit(file_path:tests/**/*)",
+      "Write(file_path:src/**/*)",
+      "Write(file_path:tests/**/*)"
+    ],
+    "deny": [
+      "Bash(rm *)",
+      "Bash(sudo *)",
+      "Bash(git push --force)",
+      "Write(file_path:*.env*)",
+      "Edit(file_path:.git/**/*)",
+      "Edit(file_path:package-lock.json)",
+      "Edit(file_path:yarn.lock)",
+      "Bash(npm publish)",
+      "Bash(docker rm *)",
+      "Bash(kubectl delete *)"
+    ],
+    "ask": [
+      "Bash(git push)",
+      "Bash(npm install *)",
+      "Edit(file_path:package.json)",
+      "Edit(file_path:tsconfig.json)",
+      "Edit(file_path:.github/**/*)",
+      "Write(file_path:**/migrations/*)",
+      "Bash(docker exec *)"
+    ]
+  },
+  "plugins": [
+    "code-review",
+    "security-guidance"
+  ],
+  "enabledMcpjsonServers": [
+    "context7",
+    "memory",
+    "github",
+    "filesystem",
+    "playwright"
+  ],
+  "alwaysThinkingEnabled": true
+}

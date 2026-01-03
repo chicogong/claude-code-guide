@@ -1,0 +1,52 @@
+# Claude Code 本地配置（不要提交）
+.claude/settings.local.json
+.claude/*.local.md
+.claude/hookify.*.local.md
+
+# 依赖
+node_modules/
+__pycache__/
+*.pyc
+.Python
+venv/
+env/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 操作系统
+.DS_Store
+Thumbs.db
+
+# 日志
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# 环境变量
+.env
+.env.local
+.env.*.local
+
+# 构建产物
+dist/
+build/
+*.egg-info/
+.cache/
+
+# 测试
+.coverage
+htmlcov/
+.pytest_cache/
+.jest/
+
+# 临时文件
+*.tmp
+.temp/
